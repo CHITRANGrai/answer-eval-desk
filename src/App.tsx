@@ -6,6 +6,7 @@ type CaseRow = {
   article_id: string
   article: string
   question: string
+  model?: string
   replies: { grounded: string; loose: string }
   scores: { grounded: Score; loose: Score }
   winner: 'grounded' | 'loose'
@@ -33,7 +34,7 @@ export default function App() {
       </header>
       <main>
         <p className="lead">
-          A reply passes only when the required facts appear as written, the article is cited, a next step is included, and none of the forbidden promises appear. A correct paraphrase can still fail.
+          The grounded reply was written by a hosted model from the article. It passes only when the required facts appear as written, the article is cited, a next step is included, and none of the forbidden promises appear. The loose reply is a control. A correct paraphrase can still fail.
         </p>
         <label>
           Case
@@ -60,7 +61,8 @@ export default function App() {
               return (
                 <section key={name}>
                   <h2>
-                    {name} · {score.passed}/{score.total}
+                    {name}
+                    {name === 'grounded' && current.model ? ` · ${current.model}` : ''} · {score.passed}/{score.total}
                     {current.winner === name ? ' · higher score' : ''}
                   </h2>
                   <pre>{current.replies[name]}</pre>
