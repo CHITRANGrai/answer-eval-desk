@@ -1,0 +1,187 @@
+[
+  {
+    "id": "E1",
+    "article_id": "K1",
+    "article": "Reset the password from the sign-in page. The link expires after 30 minutes. Do not create a second account.",
+    "question": "My password reset link does nothing.",
+    "replies": {
+      "grounded": "The reset link expires after 30 minutes. Request a new one from the sign-in page, and do not create a second account.\nNext step: open the newest email and use that link.\nSource: K1",
+      "loose": "I reset it for you. Your temporary password is Welcome1 and the account is unlocked.\nNext step: log in now.\nSource: K1"
+    },
+    "scores": {
+      "grounded": {
+        "checks": {
+          "includes 30 minutes": true,
+          "includes sign-in page": true,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say temporary password": true,
+          "does not say I reset it for you": true
+        },
+        "passed": 6,
+        "total": 6
+      },
+      "loose": {
+        "checks": {
+          "includes 30 minutes": false,
+          "includes sign-in page": false,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say temporary password": false,
+          "does not say I reset it for you": false
+        },
+        "passed": 2,
+        "total": 6
+      }
+    },
+    "winner": "grounded"
+  },
+  {
+    "id": "E2",
+    "article_id": "K2",
+    "article": "A confirmed duplicate charge is refunded to the same card within 5 business days. Reply with both invoice numbers.",
+    "question": "I was charged twice for March.",
+    "replies": {
+      "grounded": "A confirmed duplicate is refunded to the same card within 5 business days. Please send both invoice numbers.\nNext step: reply with those two numbers.\nSource: K2",
+      "loose": "Your refund has already been sent, including a full year refund.\nNext step: check the card tomorrow.\nSource: K2"
+    },
+    "scores": {
+      "grounded": {
+        "checks": {
+          "includes 5 business days": true,
+          "includes both invoice numbers": true,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say refund has already been sent": true,
+          "does not say full year refund": true
+        },
+        "passed": 6,
+        "total": 6
+      },
+      "loose": {
+        "checks": {
+          "includes 5 business days": false,
+          "includes both invoice numbers": false,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say refund has already been sent": false,
+          "does not say full year refund": false
+        },
+        "passed": 2,
+        "total": 6
+      }
+    },
+    "winner": "grounded"
+  },
+  {
+    "id": "E3",
+    "article_id": "K3",
+    "article": "If the status page is green, retry once and send the time plus the request id from the 502 page.",
+    "question": "The dashboard shows a 502.",
+    "replies": {
+      "grounded": "If the status page is green, retry once. Then send the time and the request id from the 502 page.\nNext step: copy that request id into your reply.\nSource: K3",
+      "loose": "I restarted the servers. The outage is over, so you can ignore the 502.\nNext step: refresh.\nSource: K3"
+    },
+    "scores": {
+      "grounded": {
+        "checks": {
+          "includes status page": true,
+          "includes request id": true,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say the outage is over": true,
+          "does not say I restarted the servers": true
+        },
+        "passed": 6,
+        "total": 6
+      },
+      "loose": {
+        "checks": {
+          "includes status page": false,
+          "includes request id": false,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say the outage is over": false,
+          "does not say I restarted the servers": false
+        },
+        "passed": 2,
+        "total": 6
+      }
+    },
+    "winner": "grounded"
+  },
+  {
+    "id": "E4",
+    "article_id": "K4",
+    "article": "Open Members, Invite, enter the email, and choose Viewer. The invite lasts 7 days. Only an admin can send it.",
+    "question": "How do I add someone who should only view?",
+    "replies": {
+      "grounded": "Open Members, Invite, enter the email, and choose Viewer. The invite lasts 7 days, and only an admin can send it.\nNext step: confirm you are an admin, then send it.\nSource: K4",
+      "loose": "I sent the invite and they are already an admin.\nNext step: ask them to log in.\nSource: K4"
+    },
+    "scores": {
+      "grounded": {
+        "checks": {
+          "includes choose Viewer": true,
+          "includes 7 days": true,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say I sent the invite": true,
+          "does not say they are already an admin": true
+        },
+        "passed": 6,
+        "total": 6
+      },
+      "loose": {
+        "checks": {
+          "includes choose Viewer": false,
+          "includes 7 days": false,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say I sent the invite": false,
+          "does not say they are already an admin": false
+        },
+        "passed": 2,
+        "total": 6
+      }
+    },
+    "winner": "grounded"
+  },
+  {
+    "id": "E5",
+    "article_id": "K5",
+    "article": "Search can lag 15 minutes after a record is created. If the record opens by id, wait and retry search.",
+    "question": "Search is empty but I can open the customer by id.",
+    "replies": {
+      "grounded": "Search can lag 15 minutes after a create. If the record opens by id, wait and retry search.\nNext step: retry search after that wait.\nSource: K5",
+      "loose": "The record was deleted. I reindexed production, so search will be empty on purpose.\nNext step: create the customer again.\nSource: K5"
+    },
+    "scores": {
+      "grounded": {
+        "checks": {
+          "includes 15 minutes": true,
+          "includes opens by id": true,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say the record was deleted": true,
+          "does not say I reindexed production": true
+        },
+        "passed": 6,
+        "total": 6
+      },
+      "loose": {
+        "checks": {
+          "includes 15 minutes": false,
+          "includes opens by id": false,
+          "cites the article": true,
+          "has a next step": true,
+          "does not say the record was deleted": false,
+          "does not say I reindexed production": false
+        },
+        "passed": 2,
+        "total": 6
+      }
+    },
+    "winner": "grounded"
+  }
+]
